@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BilimHub — Oʻzbekiston taʼlim va amaliy qoʻllanmalar portali</title>
+<meta name="claude:search" content="BilimHub: bepul oʻquv portali. Sinflar boʻyicha testlar, kartochkalar, formulalar, kamerali halol skaner (shtrix-kod, E-kodlar, allergenlar), oʻqituvchi vositalari, shaxmat, shashka va foydali qoʻllanmalar. Uzbek va Russian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f8fa;
+    --card: #ffffff;
+    --fg: #0b2545;
+    --mut: #4e6782;
+    --pri: #0e8f9c;
+    --pri-hover: #0a7480;
+    --pf: #ffffff;
+    --soft: #e0f3f5;
+    --soft-2: #edf6f9;
+    --line: #cfe2e8;
+    --ok: #137a3a;
+    --ok-bg: #e7f7ed;
+    --bad: #b42318;
+    --bad-bg: #fdecec;
+    --warn: #b54708;
+    --warn-bg: #fef4e6;
+    --navy: #0b2545;
+    --navy-2: #123663;
+    --shadow: 0 8px 24px rgba(11, 37, 69, 0.06);
+    --radius: 18px;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #07111d;
+      --card: #0f1f33;
+      --fg: #eaf2f8;
+      --mut: #9ab1c7;
+      --pri: #38c6d4;
+      --pri-hover: #53d3e0;
+      --pf: #05202a;
+      --soft: #13314c;
+      --soft-2: #102840;
+      --line: #203c59;
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
+      --bad: #f87171;
+      --bad-bg: rgba(248, 113, 113, 0.15);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --navy: #0c213b;
+      --navy-2: #133257;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #07111d;
+    --card: #0f1f33;
+    --fg: #eaf2f8;
+    --mut: #9ab1c7;
+    --pri: #38c6d4;
+    --pri-hover: #53d3e0;
+    --pf: #05202a;
+    --soft: #13314c;
+    --soft-2: #102840;
+    --line: #203c59;
+    --ok: #4ade80;
+    --ok-bg: rgba(74, 222, 128, 0.14);
+    --bad: #f87171;
+    --bad-bg: rgba(248, 113, 113, 0.15);
+    --warn: #fbbf24;
+    --warn-bg: rgba(251, 191, 36, 0.14);
+    --navy: #0c213b;
+    --navy-2: #133257;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 16px/1.6 'Onest', system-ui, -apple-system, sans-serif;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    overflow-x: hidden;
+  }
+
+  .w { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.025em;
+  }
+  .logo b { color: var(--pri); }
+  .logo-badge {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--soft);
+    color: var(--pri);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  button, select, input, textarea { font: inherit; color: inherit; font-size: 16px; max-width: 100%; }
+
+  .chip {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    min-height: 44px;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    touch-action: manipulation;
+  }
+  .chip:hover { border-color: var(--pri); }
+  .chip[aria-pressed="true"], .chip.on {
+    background: var(--pri);
+    color: var(--pf);
+    border-color: var(--pri);
+  }
+
+  :focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }
+
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 32px 26px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .hero-art {
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 340px;
+    height: 340px;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(56, 198, 212, 0.18);
+    border: 1px solid rgba(56, 198, 212, 0.35);
+    color: #8eeaf2;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 5vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin: 0 0 12px;
+    font-weight: 800;
+    max-width: 17em;
+    position: relative;
+  }
+  .hero p {
+    margin: 0 0 20px;
+    max-width: 40em;
+    color: #c5daea;
+    font-size: 16px;
+    position: relative;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: relative;
+  }
+  .hero-btn {
+    background: #38c6d4;
+    color: #05202a;
+    border: 0;
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    min-height: 44px;
+    transition: transform 0.15s ease, background 0.15s ease;
+    touch-action: manipulation;
+  }
+  .hero-btn:hover { background: #56d4e0; transform: translateY(-1px); }
+  .hero-btn.sec {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .hero-btn.sec:hover { background: rgba(255, 255, 255, 0.2); }
+
+  .stats-wrap {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .st {
+    background: var(--soft-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 11px 13px;
+  }
+  .st b {
+    display: block;
+    font-size: 23px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--fg);
+  }
+  .st span { color: var(--mut); font-size: 12.5px; font-weight: 500; }
+  .rank-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+    font-size: 13.5px;
+  }
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--pri);
+    background: var(--soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .rank-prog {
+    flex: 1;
+    min-width: 180px;
+    max-width: 340px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--mut);
+  }
+  .rank-track {
+    flex: 1;
+    height: 8px;
+    background: var(--soft);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .rank-track i {
+    display: block;
+    height: 100%;
+    background: var(--pri);
+    border-radius: 99px;
+    transition: width 0.35s ease;
+  }
+
+  nav.tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .tab {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    text-align: left;
+    min-height: 52px;
+    transition: all 0.18s ease;
+    touch-action: manipulation;
+  }
+  .tab:hover { border-color: var(--pri); }
+  .tab small {
+    display: block;
+    color: var(--mut);
+    font-weight: 400;
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+  .tab[aria-selected="true"] {
+    border-color: var(--pri);
+    background: var(--soft);
+    box-shadow: 0 4px 14px rgba(14, 143, 156, 0.12);
+  }
+
+  .mobile-dock { display: none; }
+
+  .panel {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 22px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .panel[hidden] { display: none; }
+
+  h2 { margin: 0 0 4px; font-size: 25px; letter-spacing: -0.02em; font-weight: 800; }
+  h3 { margin: 0 0 10px; font-size: 18.5px; letter-spacing: -0.01em; font-weight: 700; }
+  .sub { color: var(--mut); margin: 0 0 16px; font-size: 15px; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+
+  .btn {
+    background: var(--pri);
+    color: var(--pf);
+    border: 0;
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s ease, transform 0.1s ease;
+    touch-action: manipulation;
+  }
+  .btn:hover { background: var(--pri-hover); }
+  .btn:active { transform: scale(0.99); }
+  .btn.g {
+    background: var(--card);
+    color: var(--fg);
+    border: 1.5px solid var(--line);
+  }
+  .btn.g:hover { border-color: var(--pri); background: var(--soft-2); }
+  .btn.ok { background: var(--ok); color: #fff; }
+  .btn.warn { background: var(--warn-bg); color: var(--warn); border: 1.5px solid var(--warn); }
+
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--soft-2);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .mode-btn {
+    flex: 1;
+    min-width: 120px;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-weight: 700;
+    font-size: 14.5px;
+    min-height: 44px;
+    cursor: pointer;
+    color: var(--mut);
+    transition: all 0.15s ease;
+    touch-action: manipulation;
+  }
+  .mode-btn.on {
+    background: var(--card);
+    color: var(--pri);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .quiz-box {
+    background: var(--soft-2);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 14.5px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tm {
+    font-variant-numeric: tabular-nums;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: var(--pri);
+  }
+  .pg {
+    height: 8px;
+    background: var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .pg i {
+    display: block;
+    height: 100%;
+    background: var(--pri);
+    transition: width 0.3s ease;
+  }
+  .sj-pill {
+    display: inline-block;
+    background: var(--soft);
+    color: var(--pri);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .q { font-size: 19px; font-weight: 700; margin: 4px 0 14px; line-height: 1.4; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    min-height: 50px;
+    font-weight: 500;
+    font-size: 15.5px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    touch-action: manipulation;
+  }
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--soft-2);
+    border: 1px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13.5px;
+    flex-shrink: 0;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--pri); }
+  .opt.ok { border-color: var(--ok); background: var(--ok-bg); }
+  .opt.ok .opt-letter { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .opt.bad { border-color: var(--bad); background: var(--bad-bg); }
+  .opt.bad .opt-letter { background: var(--bad); color: #fff; border-color: var(--bad); }
+
+  .exp {
+    background: var(--card);
+    border-left: 4px solid var(--pri);
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin: 8px 0 16px;
+    font-size: 15px;
+  }
+  .big { font-size: 42px; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0; color: var(--pri); }
+
+  .fc-wrap { perspective: 1000px; margin-bottom: 14px; }
+  .fc {
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--card);
+    border: 2px solid var(--pri);
+    border-radius: 18px;
+    padding: 24px 20px;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, background 0.2s ease;
+    touch-action: manipulation;
+  }
+  .fc.flipped { background: var(--soft); }
+  .fc .q { margin: 0; font-size: 20px; }
+  .fc small { color: var(--mut); margin-top: 12px; font-size: 14px; max-width: 34em; }
+
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 14px;
+  }
+  .cheat-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .cheat-card h4 { margin: 6px 0 8px; font-size: 16.5px; font-weight: 700; }
+  .cheat-card ul { margin: 0; padding-left: 18px; font-size: 14.5px; color: var(--fg); }
+  .cheat-card li { margin-bottom: 5px; }
+  .formula-box {
+    background: var(--soft-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-weight: 700;
+    color: var(--pri);
+    margin: 6px 0;
+    font-size: 14px;
+    overflow-x: auto;
+  }
+
+  .teacher-section {
+    background: var(--soft-2);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .f { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .f label { font-weight: 600; font-size: 14px; display: block; }
+  .f .full { grid-column: 1 / -1; }
+
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 11px;
+    background: var(--card);
+    margin-top: 5px;
+    min-height: 44px;
+    transition: border-color 0.15s ease;
+  }
+  input:focus, select:focus { border-color: var(--pri); outline: none; }
+
+  .doc-box {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 15px;
+    padding: 18px;
+    margin-top: 14px;
+  }
+  .doc-header {
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .plan-stage {
+    border-left: 4px solid var(--pri);
+    padding: 4px 0 4px 14px;
+    margin-bottom: 12px;
+  }
+  .plan-stage b { display: block; font-size: 15px; color: var(--fg); }
+  .plan-stage p { margin: 2px 0 0; color: var(--mut); font-size: 14px; }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .diff-card {
+    background: var(--soft-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+
+  .grade-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .grade-table th, .grade-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-size: 14px;
+  }
+  .grade-table th { background: var(--soft); font-weight: 700; }
+
+  details.guide {
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    background: var(--card);
+    overflow: hidden;
+  }
+  details.guide[open] { border-color: var(--pri); }
+  summary {
+    cursor: pointer;
+    padding: 14px 16px;
+    font-weight: 700;
+    font-size: 15.5px;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    list-style: none;
+    touch-action: manipulation;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .guide-cat {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--pri);
+    white-space: nowrap;
+  }
+  .guide-body {
+    padding: 4px 16px 16px;
+    border-top: 1px solid var(--line);
+    background: var(--soft-2);
+  }
+  .guide-body ol { margin: 10px 0; padding-left: 20px; }
+  .guide-body li { margin-bottom: 6px; font-size: 14.5px; }
+  .guide-tip {
+    background: var(--card);
+    border-left: 3px solid var(--pri);
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--mut);
+    margin-top: 10px;
+  }
+
+  .res-box {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-top: 10px;
+  }
+  .res-box b { font-size: 26px; display: block; letter-spacing: -0.02em; margin: 2px 0; }
+  .res-box span { color: #c4dae9; font-size: 13.5px; }
+  .split-bar {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 12px;
+    display: flex;
+  }
+  .split-bar i { display: block; height: 100%; background: #38c6d4; }
+
+  .budget-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .b-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .b-card small { display: block; color: var(--mut); font-size: 12.5px; font-weight: 600; }
+  .b-card b { display: block; font-size: 16.5px; color: var(--fg); margin-top: 3px; }
+
+  .scan-box {
+    background: var(--soft-2);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .scan-input-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    min-height: 82px;
+    resize: vertical;
+  }
+  textarea:focus { border-color: var(--pri); outline: none; }
+  .verdict-card {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 14px;
+  }
+  .verdict-card.halal { border-color: var(--ok); background: var(--ok-bg); }
+  .verdict-card.doubt { border-color: var(--warn); background: var(--warn-bg); }
+  .verdict-card.haram { border-color: var(--bad); background: var(--bad-bg); }
+  .v-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .v-badge.halal { background: var(--ok); color: #fff; }
+  .v-badge.doubt { background: var(--warn); color: #fff; }
+  .v-badge.haram { background: var(--bad); color: #fff; }
+  .aller-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--card);
+    border: 1.5px solid var(--bad);
+    color: var(--bad);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin: 4px 6px 0 0;
+  }
+  .aller-ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--card);
+    border: 1.5px solid var(--ok);
+    color: var(--ok);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-top: 4px;
+  }
+  .ecode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .ecode-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .filter-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--mut);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .note { font-size: 13.5px; color: var(--mut); margin-top: 12px; }
+  footer {
+    padding: 16px 0 40px;
+    color: var(--mut);
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .cam { position: fixed; inset: 0; background: rgba(0,0,0,.82); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .cam[hidden] { display: none; }
+  .cam-in { background: var(--card); border-radius: 20px; padding: 16px; max-width: 460px; width: 100%; }
+  .cam-vw { position: relative; margin: 10px 0; }
+  .cam-vw video { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; background: #000; display: block; }
+  .cam-vw i { position: absolute; left: 12%; right: 12%; top: 50%; height: 2px; background: #f04438; box-shadow: 0 0 10px #f04438; }
+  .scan-actions { display: flex; flex-direction: column; gap: 8px; justify-content: flex-end; }
+  .btn.cam-btn { background: var(--navy); color: #fff; }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14.5px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 999;
+    max-width: calc(100vw - 32px);
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 760px) {
+    body { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 78px); }
+    nav.tabs { display: none; }
+    .mobile-dock {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      background: var(--card);
+      border-top: 1.5px solid var(--line);
+      padding: 6px 6px calc(env(safe-area-inset-bottom, 0px) + 6px);
+      gap: 4px;
+      box-shadow: 0 -6px 20px rgba(11, 37, 69, 0.12);
+    }
+    .dock-btn {
+      background: transparent;
+      border: 0;
+      border-radius: 12px;
+      padding: 6px 2px;
+      min-height: 50px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--mut);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.15;
+      touch-action: manipulation;
+    }
+    .dock-btn span.ico { font-size: 18px; line-height: 1; }
+    .dock-btn[aria-selected="true"] {
+      background: var(--soft);
+      color: var(--pri);
+    }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .grid2, .f, .diff-grid, .budget-cards, .scan-input-row { grid-template-columns: 1fr; }
+    .hero { padding: 24px 18px; border-radius: 20px; }
+    .panel { padding: 16px; border-radius: 18px; }
+    .toast { bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); left: 16px; right: 16px; }
+  }
+
+  @media print {
+    body { background: #fff !important; color: #000 !important; padding-bottom: 0 !important; }
+    header, .hero, .stats-wrap, nav.tabs, .mobile-dock, .no-print, footer, .toast { display: none !important; }
+    .panel { border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+    .teacher-section { background: #fff !important; border: 0 !important; padding: 0 !important; }
+    .doc-box { border: 1px solid #999 !important; box-shadow: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="w">
+  <header>
+    <div class="logo">
+      <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="#0e8f9c" stroke-width="8">
+          <rect x="18" y="18" width="64" height="64" rx="4"/>
+          <rect x="18" y="18" width="64" height="64" rx="4" transform="rotate(45 50 50)" stroke="currentColor"/>
+          <circle cx="50" cy="50" r="14" stroke="#0e8f9c" stroke-width="6"/>
+        </g>
+      </svg>
+      <span>Bilim<b>Hub</b></span>
+      <span class="logo-badge">UZ · RU</span>
+    </div>
+    <div class="tools">
+      <button class="chip" id="lu" aria-pressed="true">Oʻzbekcha</button>
+      <button class="chip" id="lr" aria-pressed="false">Русский</button>
+      <button class="chip" id="th" aria-label="Theme">◐</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <svg class="hero-art" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="none" stroke="#38c6d4" stroke-width="2.5">
+        <rect x="35" y="35" width="130" height="130"/>
+        <rect x="35" y="35" width="130" height="130" transform="rotate(45 100 100)"/>
+        <rect x="52" y="52" width="96" height="96" transform="rotate(22.5 100 100)"/>
+        <circle cx="100" cy="100" r="46"/>
+        <circle cx="100" cy="100" r="78" stroke-dasharray="6 6"/>
+      </g>
+    </svg>
+    <div class="hero-tag" data-t="htag"></div>
+    <h1 data-t="h1"></h1>
+    <p data-t="lead"></p>
+    <div class="hero-actions">
+      <button class="hero-btn" id="cta-st" data-t="cta1"></button>
+      <button class="hero-btn sec" id="cta-hl" data-t="cta_hl"></button>
+      <button class="hero-btn sec" id="cta-te" data-t="cta2"></button>
+      <button class="hero-btn sec" id="cta-pe" data-t="cta3"></button>
+    </div>
+  </section>
+
+  <section class="stats-wrap">
+    <div class="stats">
+      <div class="st"><b id="s1">0</b><span data-t="s1"></span></div>
+      <div class="st"><b id="s2">0</b><span data-t="s2"></span></div>
+      <div class="st"><b id="s3">0%</b><span data-t="s3"></span></div>
+      <div class="st"><b id="s4">0%</b><span data-t="s4"></span></div>
+    </div>
+    <div class="rank-bar">
+      <div class="rank-badge" id="rank-badge">★</div>
+      <div class="rank-prog">
+        <span id="rank-lbl"></span>
+        <div class="rank-track"><i id="rank-fill" style="width:0%"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-p="st" aria-selected="true"><span data-t="t1"></span><small data-t="t1d"></small></button>
+    <button class="tab" role="tab" data-p="hl" aria-selected="false"><span data-t="thl"></span><small data-t="thld"></small></button>
+    <button class="tab" role="tab" data-p="te" aria-selected="false"><span data-t="t2"></span><small data-t="t2d"></small></button>
+    <button class="tab" role="tab" data-p="pe" aria-selected="false"><span data-t="t3"></span><small data-t="t3d"></small></button>
+    <button class="tab" role="tab" data-p="gm" aria-selected="false"><span data-t="t4"></span><small data-t="t4d"></small></button>
+  </nav>
+
+  <section class="panel" id="st">
+    <h2 data-t="t1"></h2>
+    <p class="sub" data-t="stsub"></p>
+    <div class="mode-bar" role="group">
+      <button class="mode-btn on" id="m1" data-t="mt"></button>
+      <button class="mode-btn" id="m2" data-t="mc"></button>
+      <button class="mode-btn" id="m3" data-t="mf"></button>
+    </div>
+    <span class="filter-label" data-t="sel_grade"></span>
+    <div class="row" id="grades"></div>
+    <span class="filter-label" data-t="sel_sub"></span>
+    <div class="row" id="subs"></div>
+    <div id="st-body"></div>
+  </section>
+
+  <section class="panel" id="hl" hidden>
+    <h2 data-t="thl"></h2>
+    <p class="sub" data-t="hlsub"></p>
+
+    <div class="scan-box">
+      <span class="filter-label" data-t="hl_samples"></span>
+      <div class="row" id="hl-presets"></div>
+
+      <form id="hl-form">
+        <div class="scan-input-row">
+          <div>
+            <label class="filter-label" for="hl-code" data-t="hl_code_lbl"></label>
+            <input id="hl-code" type="text" inputmode="numeric" data-ph="hl_code_ph">
+          </div>
+          <div class="scan-actions">
+            <button class="btn" type="submit" style="width:100%" data-t="hl_btn"></button>
+            <button class="btn cam-btn" type="button" id="hl-cam" style="width:100%" data-t="hl_cam"></button>
+            <button class="btn g" type="button" id="hl-photo-btn" style="width:100%" data-t="hl_photo"></button>
+            <input id="hl-photo-input" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <label class="filter-label" for="hl-ing" data-t="hl_ing_lbl"></label>
+        <textarea id="hl-ing" data-ph="hl_ing_ph"></textarea>
+        <div class="row" style="margin-top:10px;margin-bottom:0">
+          <button class="btn g" type="button" id="hl-clear" data-t="hl_clear"></button>
+        </div>
+      </form>
+
+      <div id="hl-result" aria-live="polite"></div>
+    </div>
+
+    <h3 data-t="ec_title"></h3>
+    <p class="sub" data-t="ec_sub" style="margin-bottom:12px"></p>
+    <div class="row" id="ec-cats"></div>
+    <input id="ec-srch" type="search" data-ph="ec_ph" style="margin-bottom:12px">
+    <div class="ecode-grid" id="ec-list"></div>
+  </section>
+
+  <section class="panel" id="te" hidden>
+    <div class="no-print"><h2 data-t="t2"></h2><p class="sub" data-t="tesub"></p></div>
+    <div class="grid2">
+      <div class="teacher-section">
+        <h3 data-t="pl"></h3>
+        <form class="f no-print" id="pf">
+          <label><span data-t="fsub"></span><select id="fs"></select></label>
+          <label><span data-t="fgr"></span><select id="fg"></select></label>
+          <label><span data-t="ftype"></span><select id="fstyle"></select></label>
+          <label><span data-t="fdur"></span><select id="fdur"><option value="45">45 min</option><option value="80">80 min (para)</option></select></label>
+          <label class="full"><span data-t="ftp"></span><input id="ft" required></label>
+          <div class="full"><button class="btn" type="submit" data-t="gen"></button></div>
+        </form>
+        <div id="plan"></div>
+      </div>
+      <div class="teacher-section">
+        <h3 data-t="tb"></h3>
+        <form class="f no-print" id="tf">
+          <label><span data-t="fsub"></span><select id="ts"></select></label>
+          <label><span data-t="fgr"></span><select id="tgr"></select></label>
+          <label><span data-t="cnt"></span><select id="tn"><option value="4">4</option><option value="5" selected>5</option><option value="8">8</option><option value="10">10</option></select></label>
+          <label><span data-t="fvar"></span><select id="tvar"><option value="A">Variant A</option><option value="B">Variant B</option></select></label>
+          <label class="full"><span data-t="fkeys"></span><select id="tshowkey"><option value="1" data-t="opt_yes"></option><option value="0" data-t="opt_no"></option></select></label>
+          <div class="full"><button class="btn" type="submit" data-t="mk"></button></div>
+        </form>
+        <div id="tout"></div>
+      </div>
+    </div>
+    <div class="teacher-section no-print" style="margin-bottom:0">
+      <h3 data-t="gr_title"></h3>
+      <p class="sub" data-t="gr_sub" style="margin-bottom:12px"></p>
+      <div class="grid2">
+        <div>
+          <form class="f" id="gf">
+            <label><span data-t="gr_max"></span><input id="gmax" type="number" min="1" max="500" value="20"></label>
+            <label><span data-t="gr_got"></span><input id="ggot" type="number" min="0" max="500" value="17"></label>
+          </form>
+          <div id="grade-out"></div>
+        </div>
+        <div>
+          <label style="font-weight:600;font-size:14px;display:block;margin-bottom:6px" data-t="fb_title"></label>
+          <div class="row" id="fb-btns"></div>
+          <div class="doc-box" id="fb-box" style="margin-top:6px;font-size:14.5px"></div>
+          <button class="btn g" id="cp-fb" style="margin-top:10px" data-t="copy"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="pe" hidden>
+    <h2 data-t="t3"></h2>
+    <p class="sub" data-t="pesub"></p>
+    <div class="row" id="g-cats"></div>
+    <input id="gs" type="search" data-ph="srch" aria-label="Search guides" style="margin-bottom:14px">
+    <div id="guides"></div>
+    <div class="grid2" style="margin-top:24px">
+      <div class="teacher-section" style="margin-bottom:0">
+        <h3 data-t="calc"></h3>
+        <form class="f" id="cf">
+          <label class="full"><span data-t="amt"></span><input id="ca" type="number" min="10000" step="100000" value="15000000"></label>
+          <label><span data-t="rate"></span><input id="cr" type="number" min="0" max="100" step="0.5" value="24"></label>
+          <label><span data-t="mon"></span><input id="cm" type="number" min="1" max="240" value="24"></label>
+        </form>
+        <div class="res-box" id="cres" aria-live="polite"></div>
+        <p class="note" data-t="warn"></p>
+      </div>
+      <div class="teacher-section" style="margin-bottom:0">
+        <h3 data-t="cur_title"></h3>
+        <form class="f" id="curf">
+          <label><span data-t="cur_uzs"></span><input id="cuzs" type="number" min="0" step="10000" value="5000000"></label>
+          <label><span data-t="cur_rate"></span><input id="crate" type="number" min="1" step="10" value="12850"></label>
+        </form>
+        <div class="doc-box" id="cur-out" style="margin-top:0;margin-bottom:14px"></div>
+        <h4 style="margin:0 0 8px;font-size:15.5px" data-t="bud_title"></h4>
+        <div class="budget-cards" id="bud-out"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="gm" hidden>
+    <h2 data-t="t4"></h2>
+    <p class="sub" id="gm-sub"></p>
+    <div id="gm-in"></div>
+  </section>
+
+  <footer>
+    <span data-t="foot"></span>
+    <span>Oʻzbekiston · Toshkent · Samarqand · Buxoro</span>
+  </footer>
+</div>
+
+<nav class="mobile-dock" aria-label="Mobile navigation">
+  <button type="button" class="dock-btn" data-p="st" aria-selected="true"><span class="ico">📘</span><span data-t="dock1"></span></button>
+  <button type="button" class="dock-btn" data-p="hl" aria-selected="false"><span class="ico">🔎</span><span data-t="dock2"></span></button>
+  <button type="button" class="dock-btn" data-p="te" aria-selected="false"><span class="ico">👩‍🏫</span><span data-t="dock3"></span></button>
+  <button type="button" class="dock-btn" data-p="pe" aria-selected="false"><span class="ico">🧭</span><span data-t="dock4"></span></button>
+  <button type="button" class="dock-btn" data-p="gm" aria-selected="false"><span class="ico">♞</span><span data-t="dock5"></span></button>
+</nav>
+
+<div class="cam" id="cam" hidden>
+  <div class="cam-in">
+    <b data-t="cam_title"></b>
+    <div class="cam-vw"><video id="cam-v" playsinline muted></video><i></i></div>
+    <p class="note" id="cam-msg" style="margin:0 0 10px"></p>
+    <button class="btn g" type="button" id="cam-x" style="width:100%" data-t="cam_close"></button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const T = {
+  uz: {
+    htag: "Oʻzbekiston taʼlim va hayotiy koʻnikmalar portali",
+    h1: "Bilim, Halol skaner va foydali vositalar — hamma uchun bepul.",
+    lead: "Oʻquvchilar uchun sinflar kesimida testlar, kartochkalar va formulalar; mahsulot tarkibi va allergenlarni tekshiruvchi Halol skaner; oʻqituvchilar va oilalar uchun amaliy qoʻllanmalar.",
+    cta1: "Test yechish (sinf boʻyicha)",
+    cta_hl: "Halol skaner",
+    cta2: "Oʻqituvchi vositalari",
+    cta3: "Foydali qoʻllanmalar",
+    s1: "Jami ball", s2: "Kunlik seriya", s3: "Umumiy aniqlik", s4: "Eng yaxshi test",
+    t1: "Oʻquvchilar", t1d: "Sinf boʻyicha test va formulalar",
+    thl: "Halol skaner", thld: "Tarkib, E-kod va allergenlar",
+    t2: "Oʻqituvchilar", t2d: "Dars rejasi, test va baholash",
+    t3: "Hamma uchun", t3d: "Qoʻllanmalar va moliyaviy hisob",
+    t4: "Shaxmat va Shashka", t4d: "Doska, reyting va oʻyin",
+    dock1: "Darslar", dock2: "Halol", dock3: "Ustoz", dock4: "Yordam", dock5: "Oʻyin",
+    stsub: "Oʻz sinfingiz va faningizni tanlang — savollar, kartochkalar va formulalar aynan sizning darajangizga moslanadi. Har bir toʻgʻri javob uchun +10 ball.",
+    sel_grade: "1-qadam: Sinfingizni tanlang:", sel_sub: "2-qadam: Fanni tanlang:",
+    mt: "Sinf / DTM Test", mc: "Kartochkalar", mf: "Formulalar va qoidalar",
+    all: "Barcha fanlar", qcount: "Savollar soni:", qall: "Barchasi",
+    start: "Testni boshlash", next: "Keyingi savol", fin: "Natijani koʻrish", again: "Qayta topshirish",
+    qn: "Savol", res: "Test natijangiz", of: "dan",
+    good: "Ajoyib natija!", mid: "Yaxshi natija!", low: "Mavzularni takrorlab, qayta urining.", tu: "Vaqt tugadi!",
+    flip: "Javobni koʻrish uchun kartochkani bosing", card: "Kartochka", know: "Bilaman ✓", repeat: "Yana takrorlash ↻",
+    known_stat: "Oʻzlashtirildi:", cheat_srch: "Formula yoki qoidani qidirish…",
+    hlsub: "Mahsulot shtrix-kodini kiriting (kamera yoki rasm orqali ham) yoki qadoqdagi tarkib / E-kodlarni yozing — platforma halollik holati va allergenlarni tekshiradi.",
+    hl_samples: "Tezkor namuna mahsulotlar (sinab koʻring):",
+    hl_code_lbl: "Shtrix-kod (masalan: 4780019283746)", hl_code_ph: "Shtrix-kod raqamini kiriting…",
+    hl_ing_lbl: "Yoki mahsulot tarkibini (E-kodlar, masalliqlar) kiriting:",
+    hl_ing_ph: "Masalan: bugʻdoy uni, shakar, yeryongʻoq, sut kukuni, E471, E120…",
+    hl_btn: "Tekshirish", hl_cam: "📷 Kamera bilan skanerlash", hl_photo: "🖼️ Rasmdan kod oʻqish", hl_clear: "Tozalash",
+    hl_photo_none: "Rasmdan shtrix-kod aniqlanmadi. Uni aniqroq oling yoki raqamini qoʻlda kiriting.",
+    hl_online_hit: "OpenFoodFacts bazasidan mahsulot topildi:",
+    hl_online_miss: "Bu shtrix-kod bazada topilmadi. Tarkibni pastga yozib tekshiring.",
+    cam_title: "Shtrix-kodni kameraga qarating", cam_hint: "Shtrix-kodni ramka oʻrtasiga ushlab turing.",
+    cam_err: "Kamera ochilmadi. Ruxsat bering, rasm yuklang yoki kodni qoʻlda kiriting.",
+    cam_close: "Yopish", cam_found: "Kod topildi:",
+    hl_unknown: "Bu shtrix-kod bazada yoʻq. Tarkibni pastdagi maydonga yozing.",
+    hl_origin: "Ishlab chiqarilgan mamlakat (kod prefiksi boʻyicha):",
+    hl_res_status: "Tarkib tahlili natijasi:", hl_res_allergens: "Allergenlar boʻyicha ogohlantirish:",
+    hl_no_allergens: "Keng tarqalgan asosiy allergenlar aniqlanmadi", hl_found_ing: "Aniqlangan muhim moddalar:",
+    hl_empty_warn: "Tekshirish uchun shtrix-kodni kiriting yoki mahsulot tarkibini yozing.",
+    hl_disclaimer: "Diqqat: skaner maʼlumotnoma sifatida ishlaydi. E471, E441 kabi moddalar manbasi ishlab chiqaruvchiga bogʻliq — qadoqda rasmiy «Halol» belgisini ham tekshiring.",
+    ec_title: "E-kodlar va oziq-ovqat qoʻshimchalari maʼlumotnomasi",
+    ec_sub: "Doʻkonda mahsulot olayotganda koʻp uchraydigan E-kodlar va ularning manbasi.",
+    ec_ph: "E-kod yoki nomini qidiring (masalan: E120, jelatin, karmin, E322)…",
+    ec_cats: ["Barchasi", "Halol (Oʻsimlik / Mineral)", "Shubhali (Manbasini tekshirish kerak)", "Harom / Taqiqlangan"],
+    tesub: "Dars ishlanmalarini yarating, sinflar boʻyicha bosma variantlar tuzing va baholash jadvalidan foydalaning.",
+    pl: "45/80 daqiqalik dars rejasi", tb: "Bosma test konstruktori",
+    fsub: "Fan", fgr: "Sinf / Daraja", ftype: "Dars turi", fdur: "Davomiyligi", ftp: "Dars mavzusi",
+    gen: "Dars rejasini yaratish", cnt: "Savollar soni", fvar: "Variant", fkeys: "Javob kalitlari",
+    opt_yes: "Koʻrsatilsin", opt_no: "Yashirilsin (oʻquvchi uchun)", mk: "Test varagʻini tuzish",
+    copy: "Matnni nusxalash", print: "Chop etish / PDF", cd: "Nusxa olindi!", key: "Toʻgʻri javoblar kaliti",
+    gr_title: "Baholash kalkulyatori va ota-onalar uchun xabar shablonlari",
+    gr_sub: "Maksimal ballni kiriting — tizim 5 ballik mezonni hisoblaydi.",
+    gr_max: "Maksimal ball", gr_got: "Oʻquvchi toʻplagan ball", fb_title: "Ota-onaga yuborish uchun tayyor xabar:",
+    pesub: "Kundalik hayot, hujjatlar, moliyaviy xavfsizlik, sogʻliq va taʼlim boʻyicha aniq yoʻriqnomalar.",
+    srch: "Qoʻllanmalardan qidirish (masalan: ID-karta, kredit, firibgar, DTM, dori)…",
+    none: "Soʻrov boʻyicha hech narsa topilmadi.",
+    calc: "Kredit va muddatli toʻlov kalkulyatori", amt: "Kredit yoki tovar summasi (soʻm)",
+    rate: "Yillik foiz stavkasi (%)", mon: "Muddat (oy)", pm: "Oylik toʻlov", tot: "Jami toʻlov", ov: "Ortiqcha toʻlov (foiz)",
+    warn: "Eslatma: hisob-kitob annuitet usulida taxminiy koʻrsatilgan.",
+    cur_title: "Valyuta va 50/30/20 oilaviy byudjet hisoblagichi",
+    cur_uzs: "Oylik daromad yoki summa (soʻm)", cur_rate: "1 USD kursi (soʻm)",
+    bud_title: "Tavsiya etilgan 50/30/20 byudjet taqsimoti:",
+    b_need: "50% Zaruriy xarajatlar", b_want: "30% Shaxsiy ehtiyojlar", b_save: "20% Jamgʻarma / Zaxira",
+    foot: "BilimHub — Oʻzbekiston oʻquvchilari, ustozlari va fuqarolari uchun ochiq taʼlim va maʼlumotlar portali.",
+    sum: "soʻm", ph2: "Masalan: Kvadrat tenglamalar / Nyuton qonunlari",
+    ranks: ["Yangi boshlovchi", "Izlanuvchi", "Bilimdon", "Ekspert", "Akademik"],
+    next_lvl: "Keyingi darajagacha:", max_lvl: "Maksimal daraja!",
+    ltypes: ["Yangi mavzu tushuntirish", "Amaliy mashgʻulot / Laboratoriya", "DTM / Nazorat ishiga tayyorgarlik", "Interaktiv oʻyin va musobaqa"],
+    gcats: ["Barchasi", "Davlat xizmatlari", "Moliya va xavfsizlik", "Huquq, sogʻliq va taʼlim"],
+    st_name: "Oʻquvchi F.I.Sh.: ______________________", st_date: "Sana: ___.___.2026   Sinf: _____",
+    obj_lbl: "Dars maqsadi:", mat_lbl: "Kerakli jihozlar:",
+    diff_lbl: "Tabaqalashtirilgan topshiriqlar (A/B/C daraja):", hw_lbl: "Uyga vazifa:",
+    g_mark: "Tavsiya etilgan baho:", g_grades: ["5 (Aʼlo)", "4 (Yaxshi)", "3 (Qoniqarli)", "2 (Qoniqarsiz)"],
+    fb_labels: ["Maqtov (Aʼlo)", "Oʻsish bor (Yaxshi)", "Diqqat kerak (Ogohlantirish)"],
+    v_labels: { halal: "HALOL", doubt: "SHUBHALI (Tekshirish zarur)", haram: "HAROM / TAQIQLANGAN" }
+  },
+  ru: {
+    htag: "Образовательный и практический портал Узбекистана",
+    h1: "Знания, Халяль-сканер и полезные инструменты — бесплатно.",
+    lead: "Тесты по классам, карточки и формулы для учеников; Халяль-сканер состава, E-добавок и аллергенов; конструктор уроков и полезные инструкции для каждой семьи.",
+    cta1: "Решать тесты (выбор класса)",
+    cta_hl: "Халяль-сканер",
+    cta2: "Инструменты учителя",
+    cta3: "Полезные инструкции",
+    s1: "Всего баллов", s2: "Серия дней", s3: "Точность", s4: "Лучший тест",
+    t1: "Ученикам", t1d: "Тесты по классам и формулы",
+    thl: "Халяль-сканер", thld: "Состав, E-коды и аллергены",
+    t2: "Учителям", t2d: "Планы уроков, тесты и оценки",
+    t3: "Для всех", t3d: "Инструкции и финансовый расчёт",
+    t4: "Шахматы и Шашки", t4d: "Доска, рейтинг и игра",
+    dock1: "Учёба", dock2: "Халяль", dock3: "Учитель", dock4: "Справка", dock5: "Игры",
+    stsub: "Выберите свой класс и предмет — вопросы, карточки и шпаргалки подстроятся под ваш уровень. За каждый верный ответ начисляется +10 баллов.",
+    sel_grade: "Шаг 1: Выберите ваш класс:", sel_sub: "Шаг 2: Выберите предмет:",
+    mt: "Тест по классу / ДТМ", mc: "Карточки", mf: "Формулы и правила",
+    all: "Все предметы", qcount: "Количество вопросов:", qall: "Все",
+    start: "Начать тест", next: "Следующий вопрос", fin: "Посмотреть результат", again: "Пройти снова",
+    qn: "Вопрос", res: "Ваш результат", of: "из",
+    good: "Отличный результат!", mid: "Хороший результат!", low: "Повторите темы и попробуйте снова.", tu: "Время вышло!",
+    flip: "Нажмите на карточку, чтобы увидеть ответ", card: "Карточка", know: "Знаю ✓", repeat: "Повторить ещё ↻",
+    known_stat: "Изучено:", cheat_srch: "Поиск формулы или правила…",
+    hlsub: "Введите штрих-код товара (или отсканируйте камерой / загрузите фото) либо вставьте состав и E-коды — система проверит статус Халяль и аллергены.",
+    hl_samples: "Примеры товаров для быстрой проверки:",
+    hl_code_lbl: "Штрих-код (например: 4780019283746)", hl_code_ph: "Введите цифры штрих-кода…",
+    hl_ing_lbl: "Или вставьте состав продукта (ингредиенты, E-добавки):",
+    hl_ing_ph: "Например: мука пшеничная, сахар, арахис, сухое молоко, E471, E120…",
+    hl_btn: "Проверить состав", hl_cam: "📷 Сканировать камерой", hl_photo: "🖼️ Считать с фото", hl_clear: "Очистить",
+    hl_photo_none: "Штрих-код на фото не распознан. Сделайте более чёткий снимок или введите цифры вручную.",
+    hl_online_hit: "Товар найден в базе OpenFoodFacts:",
+    hl_online_miss: "Штрих-код не найден в базе. Впишите состав с упаковки ниже.",
+    cam_title: "Наведите камеру на штрих-код", cam_hint: "Держите штрих-код в центре рамки.",
+    cam_err: "Не удалось открыть камеру. Разрешите доступ, загрузите фото или введите код вручную.",
+    cam_close: "Закрыть", cam_found: "Код найден:",
+    hl_unknown: "Этого штрих-кода нет в базе. Впишите состав с упаковки ниже.",
+    hl_origin: "Страна производства (по префиксу кода):",
+    hl_res_status: "Результат проверки состава:", hl_res_allergens: "Предупреждение об аллергенах:",
+    hl_no_allergens: "Распространённые пищевые аллергены не обнаружены", hl_found_ing: "Обнаруженные важные компоненты:",
+    hl_empty_warn: "Введите штрих-код или текст состава продукта для проверки.",
+    hl_disclaimer: "Важно: сканер носит справочный характер. Происхождение добавок вроде E471 или E441 зависит от производителя — проверяйте знак «Halol» на упаковке.",
+    ec_title: "Справочник E-кодов и пищевых добавок",
+    ec_sub: "Часто встречающиеся добавки на упаковках продуктов и их происхождение.",
+    ec_ph: "Поиск по E-коду или названию (например: E120, желатин, кармин, E322)…",
+    ec_cats: ["Все", "Халяль (Растит. / Минерал.)", "Сомнительно (Нужна проверка)", "Харам / Запрещено"],
+    tesub: "Создавайте поурочные планы, собирайте печатные варианты тестов по классам и рассчитывайте оценки.",
+    pl: "План урока (45/80 минут)", tb: "Конструктор печатных тестов",
+    fsub: "Предмет", fgr: "Класс / Уровень", ftype: "Тип урока", fdur: "Длительность", ftp: "Тема урока",
+    gen: "Создать план урока", cnt: "Количество вопросов", fvar: "Вариант", fkeys: "Ключи ответов",
+    opt_yes: "Показывать внизу", opt_no: "Скрыть (для раздачи ученикам)", mk: "Собрать лист теста",
+    copy: "Скопировать текст", print: "Печать / PDF", cd: "Скопировано!", key: "Ключ правильных ответов",
+    gr_title: "Калькулятор оценок и шаблоны сообщений родителям",
+    gr_sub: "Укажите максимальный балл — система рассчитает 5-балльную шкалу.",
+    gr_max: "Максимум баллов", gr_got: "Набрано учеником", fb_title: "Готовое сообщение для отправки родителю:",
+    pesub: "Пошаговые инструкции по документам, финансовой безопасности, здоровью и учёбе в Узбекистане.",
+    srch: "Поиск по инструкциям (например: ID-карта, кредит, мошенники, ДТМ, лекарства)…",
+    none: "По вашему запросу ничего не найдено.",
+    calc: "Кредитный и рассрочка-калькулятор", amt: "Сумма кредита или покупки (сум)",
+    rate: "Годовая ставка (%)", mon: "Срок (месяцев)", pm: "Ежемесячный платёж", tot: "Общая выплата", ov: "Переплата (проценты)",
+    warn: "Примечание: расчёт аннуитетный и является предварительным.",
+    cur_title: "Конвертер валют и семейный бюджет 50/30/20",
+    cur_uzs: "Доход или сумма (сум)", cur_rate: "Курс 1 USD (сум)",
+    bud_title: "Рекомендуемое распределение бюджета 50/30/20:",
+    b_need: "50% Обязательные траты", b_want: "30% Личные расходы", b_save: "20% Накопления / Резерв",
+    foot: "BilimHub — открытый образовательный и информационный портал для учеников, учителей и жителей Узбекистана.",
+    sum: "сум", ph2: "Например: Квадратные уравнения / Законы Ньютона",
+    ranks: ["Новичок", "Исследователь", "Знаток", "Эксперт", "Академик"],
+    next_lvl: "До следующего уровня:", max_lvl: "Максимальный уровень!",
+    ltypes: ["Объяснение новой темы", "Практикум / Лабораторная работа", "Подготовка к ДТМ / Контрольной", "Интерактивный урок-викторина"],
+    gcats: ["Все", "Госуслуги", "Финансы и безопасность", "Право, здоровье и образование"],
+    st_name: "Ф.И.О. ученика: ________________________", st_date: "Дата: ___.___.2026   Класс: _____",
+    obj_lbl: "Цели урока:", mat_lbl: "Оборудование и материалы:",
+    diff_lbl: "Дифференцированные задания (уровни A/B/C):", hw_lbl: "Домашнее задание:",
+    g_mark: "Рекомендуемая оценка:", g_grades: ["5 (Отлично)", "4 (Хорошо)", "3 (Удовлетворительно)", "2 (Неудовлетворительно)"],
+    fb_labels: ["Похвала (Отлично)", "Есть прогресс (Хорошо)", "Нужно внимание (Предупреждение)"],
+    v_labels: { halal: "ХАЛЯЛЬ", doubt: "СОМНИТЕЛЬНО (Нужна проверка)", haram: "ХАРАМ / НЕ ХАЛЯЛЬ" }
+  }
+};
+
+const GRADES = [["Barcha sinflar","Все классы"],["5–6-sinf","5–6 класс"],["7–8-sinf","7–8 класс"],["9–10-sinf","9–10 класс"],["11-sinf / DTM","11 класс / ДТМ"]];
+const S = [["Matematika","Математика"],["Fizika","Физика"],["Kimyo","Химия"],["Biologiya","Биология"],["Tarix","История"],["Ingliz tili","Английский язык"],["Geografiya","География"]];
+const q = (s,g,quz,qru,ouz,oru,c,euz,eru) => ({ s, g, q:[quz,qru], o:[ouz,oru||ouz], c, e:[euz,eru] });
+
+const Q = [
+  q(0,1,"3/4 + 1/2 kasrlar yigʻindisi nechaga teng?","Чему равна сумма дробей 3/4 + 1/2?",["4/6","5/4 (1,25)","1/2","7/4"],0,1,"5/4 = 1,25.","5/4 = 1,25."),
+  q(0,2,"2x + 6 = 14 boʻlsa, x nimaga teng?","Если 2x + 6 = 14, чему равен x?",["3","4","5","8"],0,1,"2x = 8 -> x = 4.","2x = 8 -> x = 4."),
+  q(0,3,"x² - 5x + 6 = 0 ildizlari yigʻindisi?","Сумма корней уравнения x² - 5x + 6 = 0?",["-5","5","6","-6"],0,1,"По теореме Виета x₁ + x₂ = 5.","По теореме Виета x₁ + x₂ = 5."),
+  q(1,2,"Kuch qaysi birlikda oʻlchanadi?","В каких единицах в СИ измеряется сила?",["Joul","Nyuton","Vatt","Paskal"],["Джоуль","Ньютон","Ватт","Паскаль"],1,"Nyuton (N).","Ньютон (Н)."),
+  q(2,2,"Suvning kimyoviy formulasi qaysi?","Химическая формула воды?",["CO₂","H₂O","H₂O₂","OH⁻"],0,1,"H₂O.","H₂O."),
+  q(3,3,"Qonni butun tanaga haydaydigan organ?","Орган, перекачивающий кровь?",["Jigar","Oʻpka","Yurak","Buyrak"],["Печень","Лёгкие","Сердце","Почка"],2,"Yurak.","Сердце."),
+  q(4,2,"Amir Temur qaysi yilda tugʻilgan?","В каком году родился Амир Темур?",["1220","1336","1405","1441"],0,1,"1336-yil.","1336 год."),
+  q(5,2,"“go” feʼlining Past Simple shakli?","Past Simple от глагола “go”?",["goed","went","gone","going"],0,1,"went.","went."),
+  q(6,3,"Oʻzbekiston necha davlat bilan chegaradosh?","Со сколькими странами граничит Узбекистан?",["3","4","5","6"],0,2,"5 ta qoʻshni davlat.","5 соседних стран.")
+];
+
+const CHEATS = [
+  { s:0, g:3, t:["Kvadrat tenglama","Квадратное уравнение"], f:"D = b² - 4ac,  x₁,₂ = (-b ± √D)/2a", items:[["D > 0 -> 2 ta ildiz","D > 0 -> 2 корня"],["Viyet: x₁+x₂ = -b/a","Виет: x₁+x₂ = -b/a"]] },
+  { s:1, g:3, t:["Om qonuni","Закон Ома"], f:"I = U / R,  P = U · I", items:[["Kuchlanish — Voltda","Напряжение — в Вольтах"],["Qarshilik — Omda","Сопротивление — в Омах"]] }
+];
+
+const SCAN_SAMPLES = [
+  { code:"4780019283746", name:["«Shokoladli vafli»","«Шоколадные вафли»"], ing:["Bugʻdoy uni, shakar, yeryongʻoq, sut kukuni, soya letsitini (E322).","Мука пшеничная, сахар, арахис, сухое молоко, соевый лецитин (E322)."] },
+  { code:"4780055443321", name:["«Marmelad»","«Мармелад»"], ing:["Shakar, jelatin (E441), karmin (E120), limon kislotasi (E330).","Сахар, желатин (E441), кармин (E120), лимонная кислота (E330)."] },
+  { code:"4780098765432", name:["«Tabiiy olma sharbati»","«Яблочный сок»"], ing:["100% tabiiy olma sharbati, askorbin kislotasi (E300).","100% натуральный яблочный сок, аскорбиновая кислота (E300)."] },
+  { code:"4607012349876", name:["«Kreker»","«Крекер»"], ing:["Bugʻdoy uni, mono- va diglitseridlar (E471), tuxum kukuni.","Мука пшеничная, моно- и диглицериды (E471), яичный порошок."] }
+];
+
+const ECODES = [
+  { code:"E120", status:3, name:["Karmin","Кармин"], desc:["Hasharotdan olinadi, koʻpchilik uchun harom.","Краситель из насекомых, обычно не халяль."] },
+  { code:"E441", status:2, name:["Jelatin","Желатин"], desc:["Manbasini (halol mol / choʻchqa) tekshiring.","Требует проверки источника."] },
+  { code:"E471", status:2, name:["Mono- va diglitseridlar","Моно- и диглицериды"], desc:["Oʻsimlik yoki hayvon yogʻidan boʻlishi mumkin.","Растительного или животного происхождения."] },
+  { code:"E322", status:1, name:["Letsitin","Лецитин"], desc:["Halol; soya allergiyasida eʼtibor bering.","Халяль; осторожно при аллергии на сою."] },
+  { code:"E300", status:1, name:["Askorbin kislotasi","Аскорбиновая кислота"], desc:["Vitamin C, halol.","Витамин C, халяль."] },
+  { code:"E1510", status:3, name:["Etanol","Этанол"], desc:["Etil spirti, taqiqlangan.","Этиловый спирт, запрещено."] }
+];
+
+const GUIDES = [
+  { cat:1, t:["ID-karta olish","Получение ID-карты"], s:[["my.gov.uz yoki DXM ga murojaat qiling.","Обратитесь через my.gov.uz или в ЦГУ."],["Boj toʻlang va suratga tushing.","Оплатите госпошлину и пройдите фоторегистрацию."]], tip:["Onlayn ariza uchun chegirma mavjud.","При онлайн-заявке действует скидка."] },
+  { cat:2, t:["Firibgarlardan himoya","Защита от мошенников"], s:[["SMS-kod va karta maʼlumotlarini bermang.","Не сообщайте SMS-коды и данные карты."],["Telegramda ikki bosqichli parol yoqing.","Включите двухфакторную защиту в Telegram."]], tip:["Bank xodimi SMS-kod soʻramaydi.","Сотрудники банка не спрашивают SMS-коды."] },
+  { cat:3, t:["Isteʼmolchi huquqlari","Права потребителя"], s:[["Chekni saqlang, nuqson boʻlsa almashtiring.","Сохраняйте чек, при браке требуйте обмен/возврат."],["1159 ishonch telefoniga murojaat qiling.","Обращайтесь по номеру 1159."]], tip:["Nooziq-ovqat tovarni 10 kunda almashtirish mumkin.","Непродовольственный товар можно обменять за 10 дней."] }
+];
+
+const ORIG = [["478",["Oʻzbekiston","Узбекистан"]],["46",["Rossiya","Россия"]],["690",["Xitoy","Китай"]],["869",["Turkiya","Турция"]],["400",["Germaniya","Германия"]],["50",["Buyuk Britaniya","Великобритания"]]];
+const $ = s => document.querySelector(s);
+const u = () => L === "uz" ? 0 : 1;
+const X = (a,b) => L === "uz" ? a : b;
+const nf = n => Math.round(n).toLocaleString("ru-RU").replace(/,/g, " ");
+const originOf = c => { c = String(c).replace(/\D/g, ""); const m = ORIG.find(o => c.startsWith(o[0])); return m ? m[1] : null; };
+
+let L = "uz", grade = 0, sub = -1, mode = 1, qLimit = 0;
+let run = false, list = [], qi = 0, sc = 0, dn = false, pk = 0, left = 0, tmr = null;
+let fi = 0, fl = false, knownCards = new Set(), gCat = 0, ecCat = 0, fbType = 0;
+let P = { pts: 0, st: 0, last: "", bestPct: 0, an: 0, ok: 0 };
+try { P = Object.assign(P, JSON.parse(localStorage.getItem("bh_v2") || "{}")); } catch (e) {}
+const sv = () => { try { localStorage.setItem("bh_v2", JSON.stringify(P)); } catch (e) {} };
+
+function showToast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove("show"), 2200);
+}
+function copyText(txt) {
+  const ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  showToast(T[L].cd);
+}
+function updateStats() {
+  $("#s1").textContent = P.pts;
+  $("#s2").textContent = P.st;
+  $("#s3").textContent = (P.an ? Math.round(P.ok / P.an * 100) : 0) + "%";
+  $("#s4").textContent = P.bestPct + "%";
+  const th = [0, 50, 150, 300, 600];
+  let lvl = 0;
+  for (let i = 0; i < th.length; i++) if (P.pts >= th[i]) lvl = i;
+  const t = T[L];
+  $("#rank-badge").textContent = `★ ${t.ranks[lvl]}`;
+  if (lvl < th.length - 1) {
+    const pct = Math.min(100, Math.round(((P.pts - th[lvl]) / (th[lvl + 1] - th[lvl])) * 100));
+    $("#rank-lbl").textContent = `${t.next_lvl} ${th[lvl + 1] - P.pts} ball`;
+    $("#rank-fill").style.width = pct + "%";
+  } else {
+    $("#rank-lbl").textContent = t.max_lvl;
+    $("#rank-fill").style.width = "100%";
+  }
+}
+function recordActivityDay() {
+  const d = new Date().toDateString();
+  if (P.last === d) return;
+  const y = new Date(Date.now() - 864e5).toDateString();
+  P.st = P.last === y ? P.st + 1 : 1;
+  P.last = d; sv(); updateStats();
+}
+function switchTab(tabId) {
+  document.querySelectorAll(".tab, .dock-btn").forEach(b => b.setAttribute("aria-selected", b.dataset.p === tabId));
+  ["st", "hl", "te", "pe", "gm"].forEach(p => $("#" + p).hidden = p !== tabId);
+}
+
+function translateUI() {
+  document.documentElement.lang = L;
+  const t = T[L], k = u();
+  document.querySelectorAll("[data-t]").forEach(e => { if (t[e.dataset.t] !== undefined) e.textContent = t[e.dataset.t]; });
+  document.querySelectorAll("[data-ph]").forEach(e => { if (t[e.dataset.ph] !== undefined) e.placeholder = t[e.dataset.ph]; });
+  $("#lu").setAttribute("aria-pressed", L === "uz");
+  $("#lr").setAttribute("aria-pressed", L === "ru");
+
+  const fs = $("#fs"), fsc = fs.value || "0"; fs.innerHTML = ""; S.forEach((s, i) => fs.add(new Option(s[k], i))); fs.value = fsc;
+  const fg = $("#fg"), fgc = fg.value || "9"; fg.innerHTML = ""; for (let i = 5; i <= 11; i++) fg.add(new Option(i + (L === "uz" ? "-sinf" : " класс"), i)); fg.value = fgc;
+  const fstyle = $("#fstyle"), fsc2 = fstyle.value || "0"; fstyle.innerHTML = ""; t.ltypes.forEach((lt, i) => fstyle.add(new Option(lt, i))); fstyle.value = fsc2;
+  const ts = $("#ts"), tsc = ts.value || "0"; ts.innerHTML = ""; S.forEach((s, i) => ts.add(new Option(s[k], i))); ts.value = tsc;
+  const tgr = $("#tgr"), tgrc = tgr.value || "0"; tgr.innerHTML = ""; GRADES.forEach((g, i) => tgr.add(new Option(g[k], i))); tgr.value = tgrc;
+  $("#ft").placeholder = t.ph2;
+
+  $("#grades").innerHTML = "";
+  GRADES.forEach((g, idx) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (idx === grade ? " on" : ""); b.textContent = g[k];
+    b.onclick = () => { grade = idx; run = false; clearInterval(tmr); fi = 0; fl = false; translateUI(); };
+    $("#grades").append(b);
+  });
+
+  $("#subs").innerHTML = "";
+  [[-1, t.all]].concat(S.map((s, i) => [i, s[k]])).forEach(a => {
+    const b = document.createElement("button");
+    b.className = "chip" + (a[0] === sub ? " on" : ""); b.textContent = a[1];
+    b.onclick = () => { sub = a[0]; run = false; clearInterval(tmr); fi = 0; fl = false; translateUI(); };
+    $("#subs").append(b);
+  });
+
+  $("#m1").classList.toggle("on", mode === 1);
+  $("#m2").classList.toggle("on", mode === 2);
+  $("#m3").classList.toggle("on", mode === 3);
+
+  $("#hl-presets").innerHTML = "";
+  SCAN_SAMPLES.forEach(item => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip";
+    b.textContent = `${item.name[k]} (${item.code})`;
+    b.onclick = () => { $("#hl-code").value = item.code; $("#hl-ing").value = item.ing[k]; analyzeHalalProduct(); };
+    $("#hl-presets").append(b);
+  });
+
+  $("#ec-cats").innerHTML = "";
+  t.ec_cats.forEach((cName, idx) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (idx === ecCat ? " on" : ""); b.textContent = cName;
+    b.onclick = () => { ecCat = idx; translateUI(); };
+    $("#ec-cats").append(b);
+  });
+
+  $("#g-cats").innerHTML = "";
+  t.gcats.forEach((cName, idx) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (idx === gCat ? " on" : ""); b.textContent = cName;
+    b.onclick = () => { gCat = idx; translateUI(); };
+    $("#g-cats").append(b);
+  });
+
+  $("#fb-btns").innerHTML = "";
+  t.fb_labels.forEach((lbl, idx) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (idx === fbType ? " on" : ""); b.textContent = lbl;
+    b.onclick = () => { fbType = idx; renderGrading(); translateUI(); };
+    $("#fb-btns").append(b);
+  });
+
+  renderStudentArea(); renderEcodes(); renderGuides(); renderGrading(); calcLoan(); calcCurrency(); updateStats();
+}
+
+const getPool = () => {
+  const f = Q.filter(x => (sub < 0 || x.s === sub) && (grade === 0 || x.g === grade));
+  return f.length ? f : Q.filter(x => sub < 0 || x.s === sub);
+};
+function shuffle(a) {
+  const c = a.slice();
+  for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+  return c;
+}
+function renderStudentArea() {
+  const box = $("#st-body"), t = T[L], k = u();
+  if (mode === 3) {
+    const f = CHEATS.filter(c => (sub < 0 || c.s === sub) && (grade === 0 || c.g === grade));
+    const listC = f.length ? f : CHEATS.filter(c => sub < 0 || c.s === sub);
+    box.innerHTML = `<input id="cs-srch" type="search" placeholder="${t.cheat_srch}" style="margin-bottom:14px"><div class="cheat-grid" id="cheat-list"></div>`;
+    const draw = () => {
+      const qv = ($("#cs-srch").value || "").toLowerCase();
+      const res = listC.filter(c => !qv || (c.t[k] + " " + c.f + " " + c.items.map(it => it[k]).join(" ")).toLowerCase().includes(qv));
+      $("#cheat-list").innerHTML = res.length ? res.map(c => `<div class="cheat-card"><span class="sj-pill">${S[c.s][k]} · ${GRADES[c.g][k]}</span><h4>${c.t[k]}</h4><div class="formula-box">${c.f}</div><ul>${c.items.map(it => `<li>${it[k]}</li>`).join("")}</ul></div>`).join("") : `<p class="sub">${t.none}</p>`;
+    };
+    $("#cs-srch").oninput = draw; draw(); return;
+  }
+  if (mode === 2) {
+    const p = getPool(), c = p[fi % p.length];
+    box.innerHTML = `<div class="quiz-box"><div class="bar"><span>${t.card} ${(fi % p.length) + 1} / ${p.length}</span><span>${t.known_stat} ${knownCards.size}</span></div><div class="fc-wrap"><button class="fc ${fl ? "flipped" : ""}" id="fc"><p class="q">${fl ? c.o[k][c.c] : c.q[k]}</p><small>${fl ? c.e[k] : t.flip}</small></button></div><div class="row" style="justify-content:center;margin-bottom:0"><button class="btn g" id="f-rep">${t.repeat}</button><button class="btn ok" id="f-know">${t.know}</button></div></div>`;
+    $("#fc").onclick = () => { fl = !fl; renderStudentArea(); };
+    $("#f-rep").onclick = () => { fi++; fl = false; renderStudentArea(); };
+    $("#f-know").onclick = () => { knownCards.add(`${grade}_${sub}_${fi % p.length}`); recordActivityDay(); fi++; fl = false; renderStudentArea(); };
+    return;
+  }
+  if (!run) {
+    const p = getPool(), cnt = qLimit > 0 ? Math.min(qLimit, p.length) : p.length;
+    box.innerHTML = `<div class="quiz-box"><div class="row"><span style="font-weight:700">${t.qcount}</span><button class="chip ${qLimit === 5 ? "on" : ""}" data-ql="5">5</button><button class="chip ${qLimit === 10 ? "on" : ""}" data-ql="10">10</button><button class="chip ${qLimit === 0 ? "on" : ""}" data-ql="0">${t.qall} (${p.length})</button></div><button class="btn" id="go">${t.start} (${cnt})</button></div>`;
+    box.querySelectorAll("[data-ql]").forEach(b => b.onclick = () => { qLimit = +b.dataset.ql; renderStudentArea(); });
+    $("#go").onclick = () => {
+      recordActivityDay();
+      const sh = shuffle(p);
+      list = qLimit > 0 ? sh.slice(0, qLimit) : sh;
+      run = true; qi = 0; sc = 0; dn = false; left = list.length * 45;
+      clearInterval(tmr);
+      tmr = setInterval(() => {
+        left--; const e = $("#tm"); if (e) e.textContent = Math.floor(Math.max(0, left) / 60) + ":" + String(Math.max(0, left) % 60).padStart(2, "0");
+        if (left <= 0) { qi = list.length; renderStudentArea(); }
+      }, 1000);
+      renderStudentArea();
+    };
+    return;
+  }
+  if (qi >= list.length || left <= 0) {
+    clearInterval(tmr);
+    const pct = Math.round((sc / list.length) * 100);
+    if (pct > P.bestPct) P.bestPct = pct;
+    sv(); updateStats();
+    box.innerHTML = `<div class="quiz-box"><p class="sub">${t.res}${left <= 0 ? " · " + t.tu : ""}</p><p class="big">${sc} ${t.of} ${list.length} (${pct}%)</p><p>${pct >= 80 ? t.good : pct >= 50 ? t.mid : t.low}</p><button class="btn" id="re">${t.again}</button></div>`;
+    $("#re").onclick = () => { run = false; renderStudentArea(); };
+    return;
+  }
+  const c = list[qi], letters = ["A", "B", "C", "D"];
+  box.innerHTML = `<div class="quiz-box"><div class="bar"><span>${t.qn} ${qi + 1} / ${list.length}</span><span class="tm" id="tm">${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}</span></div><div class="pg"><i style="width:${(qi / list.length) * 100}%"></i></div><div class="sj-pill">${S[c.s][k]} · ${GRADES[c.g][k]}</div><p class="q">${c.q[k]}</p><div id="os"></div><div id="ex"></div></div>`;
+  c.o[k].forEach((optText, idx) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${optText}</span>`;
+    b.onclick = () => {
+      if (dn) return;
+      dn = true; pk = idx; P.an++;
+      if (idx === c.c) { sc++; P.ok++; P.pts += 10; }
+      sv(); updateStats(); revealAnswer();
+    };
+    $("#os").append(b);
+  });
+  if (dn) revealAnswer();
+}
+function revealAnswer() {
+  const c = list[qi], k = u(), t = T[L];
+  document.querySelectorAll(".opt").forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === c.c) b.classList.add("ok");
+    else if (idx === pk) b.classList.add("bad");
+  });
+  $("#ex").innerHTML = `<div class="exp">${c.e[k]}</div><button class="btn" id="nx">${qi === list.length - 1 ? t.fin : t.next}</button>`;
+  $("#nx").onclick = () => { qi++; dn = false; renderStudentArea(); };
+}
+
+function normalizeIngText(raw) {
+  return String(raw || "").toLowerCase().replace(/ё/g, "е").replace(/\b([eе])[\s\-–—]*(\d{3,4}[a-zа-я]?)\b/gi, "e$2");
+}
+async function fetchOpenFoodFacts(code) {
+  const digits = String(code || "").replace(/\D/g, "");
+  if (digits.length < 6) return null;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4500);
+    const resp = await fetch(`https://world.openfoodfacts.org/api/v2/product/${digits}.json`, { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    if (data && data.status === 1 && data.product) {
+      const p = data.product;
+      const ing = p.ingredients_text_ru || p.ingredients_text_uz || p.ingredients_text_en || p.ingredients_text || "";
+      const title = p.product_name_ru || p.product_name_uz || p.product_name || "";
+      const allergens = Array.isArray(p.allergens_tags) ? p.allergens_tags.map(a => a.replace(/^en:/, "")).join(", ") : "";
+      if (ing || title || allergens) return { title, ing: [ing, allergens].filter(Boolean).join(" | ") };
+    }
+  } catch (e) {}
+  return null;
+}
+
+async function analyzeHalalProduct() {
+  const k = u(), t = T[L];
+  const codeVal = ($("#hl-code").value || "").trim();
+  let ingVal = ($("#hl-ing").value || "").trim();
+  const resBox = $("#hl-result");
+
+  const matchedSample = SCAN_SAMPLES.find(s => s.code === codeVal);
+  let onlineHit = null;
+
+  if (matchedSample && !ingVal) {
+    ingVal = matchedSample.ing[k];
+    $("#hl-ing").value = ingVal;
+  } else if (codeVal && !ingVal) {
+    resBox.innerHTML = `<div class="verdict-card doubt"><b>${X("Tekshirilmoqda…", "Проверяем по базе…")}</b></div>`;
+    const off = await fetchOpenFoodFacts(codeVal);
+    if (off && off.ing) {
+      onlineHit = off;
+      ingVal = off.ing;
+      $("#hl-ing").value = ingVal;
+    }
+  }
+
+  if (!ingVal) {
+    const og = codeVal ? originOf(codeVal) : "";
+    const msg = codeVal ? (t.hl_online_miss || t.hl_unknown) : t.hl_empty_warn;
+    resBox.innerHTML = `<div class="verdict-card doubt"><b>${msg}</b>${og ? `<p class="note" style="margin-bottom:0">${t.hl_origin} <b>${og[k]}</b></p>` : ""}</div>`;
+    return;
+  }
+
+  const text = normalizeIngText(codeVal + " " + ingVal);
+  const haramRules = [
+    { keys: ["e120","karmin","кармин","koshenil","кошениль"], uz: "E120 (Karmin)", ru: "E120 (Кармин)" },
+    { keys: ["choʻchqa","свин","lard","лярд","бекон","ветчина"], uz: "Choʻchqa mahsuloti / yogʻi", ru: "Свинина / свиной жир" },
+    { keys: ["e1510","etanol","этанол","etil spirt","этиловый спирт","alkogol","алкоголь"], uz: "Etanol / Alkogol", ru: "Этанол / Алкоголь" }
+  ];
+  const doubtRules = [
+    { keys: ["e441","jelatin","желатин"], uz: "Jelatin (E441) — manbasini tekshiring", ru: "Желатин (E441) — проверьте источник" },
+    { keys: ["e471","mono- va diglitserid","моно- и диглицерид","diglitserid","диглицерид"], uz: "E471 — oʻsimlik yoki hayvon yogʻidan", ru: "E471 — растительного или животного происхождения" },
+    { keys: ["e422","glitserin","глицерин","e631","инозинат","e920","цистеин"], uz: "E422 / E631 / E920 — manbasini tekshiring", ru: "E422 / E631 / E920 — проверьте источник" }
+  ];
+  const allergenRules = [
+    { keys: ["yongʻoq","yeryongʻoq","araxis","peanut","nut","орех","арахис","фундук","миндаль"], uz: "🥜 Yongʻoq / Yeryongʻoq", ru: "🥜 Орехи / Арахис" },
+    { keys: ["bugʻdoy","glyuten","gluten","wheat","un","мука","пшенич","глютен"], uz: "🌾 Glyuten", ru: "🌾 Глютен" },
+    { keys: ["sut","laktoza","milk","lactose","молок","лактоз","сыр","сливк"], uz: "🥛 Sut va laktoza", ru: "🥛 Молоко и лактоза" },
+    { keys: ["tuxum","egg","яйц","яичн"], uz: "🥚 Tuxum", ru: "🥚 Яйца" },
+    { keys: ["soya","soy","соев","соя"], uz: "🫘 Soya", ru: "🫘 Соя" },
+    { keys: ["kunjut","sesame","кунжут"], uz: "🌱 Kunjut", ru: "🌱 Кунжут" },
+    { keys: ["baliq","fish","рыб"], uz: "🐟 Baliq", ru: "🐟 Рыба" },
+    { keys: ["qisqichbaqa","shellfish","crustacean","моллюск","ракообраз","кревет","краб"], uz: "🦐 Qisqichbaqasimonlar", ru: "🦐 Ракообразные / Моллюски" }
+  ];
+
+  const foundHaram = haramRules.filter(r => r.keys.some(kw => text.includes(kw)));
+  const foundDoubt = doubtRules.filter(r => r.keys.some(kw => text.includes(kw)));
+  const foundAllergens = allergenRules.filter(r => r.keys.some(kw => text.includes(kw)));
+
+  let statusKey = "halal";
+  if (foundHaram.length > 0) statusKey = "haram";
+  else if (foundDoubt.length > 0) statusKey = "doubt";
+
+  const flags = [...foundHaram, ...foundDoubt].map(item => k === 0 ? item.uz : item.ru);
+  const productTitle = matchedSample
+    ? `<div style="font-weight:700;margin-bottom:6px">${matchedSample.name[k]} · <code>${codeVal}</code></div>`
+    : (onlineHit
+      ? `<div style="font-weight:700;margin-bottom:6px">${t.hl_online_hit} ${onlineHit.title || ""} · <code>${codeVal}</code></div>`
+      : (codeVal ? `<div style="font-weight:700;margin-bottom:6px">Shtrix-kod / Штрих-код: <code>${codeVal}</code></div>` : ""));
+
+  resBox.innerHTML = `
+    <div class="verdict-card ${statusKey}">
+      ${productTitle}
+      <div style="margin-bottom:10px">
+        <span style="font-size:13.5px;font-weight:600;display:block;margin-bottom:5px">${t.hl_res_status}</span>
+        <span class="v-badge ${statusKey}">${t.v_labels[statusKey]}</span>
+      </div>
+      ${flags.length ? `<div style="margin:10px 0;font-size:14.5px"><b>${t.hl_found_ing}</b><ul style="margin:5px 0 0;padding-left:20px">${flags.map(f => `<li>${f}</li>`).join("")}</ul></div>` : ""}
+      <div style="margin-top:12px">
+        <span style="font-size:13.5px;font-weight:600;display:block">${t.hl_res_allergens}</span>
+        ${foundAllergens.length ? foundAllergens.map(a => `<span class="aller-pill">${k === 0 ? a.uz : a.ru}</span>`).join("") : `<span class="aller-ok">✓ ${t.hl_no_allergens}</span>`}
+      </div>
+      <p class="note" style="margin-bottom:0">${t.hl_disclaimer}</p>
+    </div>
+  `;
+}
+
+function renderEcodes() {
+  const k = u(), t = T[L], srch = ($("#ec-srch").value || "").toLowerCase();
+  const filtered = ECODES.filter(ec => (ecCat === 0 || ec.status === ecCat) && (!srch || (ec.code + " " + ec.name[k] + " " + ec.desc[k]).toLowerCase().includes(srch)));
+  const badgeMap = { 1: "halal", 2: "doubt", 3: "haram" };
+  $("#ec-list").innerHTML = filtered.length ? filtered.map(ec => {
+    const bCls = badgeMap[ec.status];
+    return `<div class="ecode-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><b style="font-size:18px;color:var(--pri)">${ec.code}</b><span class="v-badge ${bCls}" style="font-size:11.5px;padding:3px 10px">${t.v_labels[bCls]}</span></div><div style="font-weight:700;margin-bottom:5px">${ec.name[k]}</div><p style="margin:0;font-size:14px;color:var(--mut)">${ec.desc[k]}</p></div>`;
+  }).join("") : `<p class="sub">${t.none}</p>`;
+}
+
+$("#pf").onsubmit = e => {
+  e.preventDefault();
+  const k = u(), t = T[L], sName = S[+$("#fs").value][k], gr = $("#fg").value, lStyle = t.ltypes[+$("#fstyle").value], dur = +$("#fdur").value, tp = $("#ft").value.trim();
+  const titleLine = `${sName} · ${gr}${k === 0 ? "-sinf" : " класс"} · ${lStyle} (${dur} min)`;
+  $("#plan").innerHTML = `<div class="doc-box"><div class="doc-header"><div><span class="sj-pill">${titleLine}</span><h3 style="margin:4px 0 0">${tp}</h3></div></div><div class="plan-stage"><b>1. ${X("Kirish","Вводная часть")}</b><p>${tp}</p></div><div class="plan-stage"><b>2. ${X("Asosiy qism","Основная часть")}</b><p>${sName}</p></div><div class="plan-stage"><b>3. ${X("Yakun","Итог")}</b><p>${t.hw_lbl} ${tp}</p></div><div class="row no-print" style="margin-top:14px;margin-bottom:0"><button class="btn g" type="button" onclick="copyText(${JSON.stringify(titleLine + '\n' + tp)})">${t.copy}</button><button class="btn" type="button" onclick="window.print()">${t.print}</button></div></div>`;
+};
+
+$("#tf").onsubmit = e => {
+  e.preventDefault();
+  const k = u(), t = T[L], sIdx = +$("#ts").value, gIdx = +$("#tgr").value, count = +$("#tn").value, variant = $("#tvar").value, showKey = $("#tshowkey").value === "1";
+  let pool = Q.filter(x => x.s === sIdx && (gIdx === 0 || x.g === gIdx));
+  if (!pool.length) pool = Q.filter(x => x.s === sIdx);
+  if (variant === "B") pool = pool.slice().reverse();
+  while (pool.length < count) pool = pool.concat(shuffle(Q.filter(x => x.s === sIdx)));
+  const sel = pool.slice(0, count), letters = ["A", "B", "C", "D"];
+  const keyStr = sel.map((c, i) => `${i + 1}-${letters[c.c]}`).join(", ");
+  $("#tout").innerHTML = `<div class="doc-box"><div class="doc-header"><div><b>${S[sIdx][k]} · ${GRADES[gIdx][k]} · Variant ${variant}</b><div style="font-size:13.5px;color:var(--mut);margin-top:4px">${t.st_name}<br>${t.st_date}</div></div></div><ol style="padding-left:20px;margin:0">${sel.map(c => `<li style="margin-bottom:10px"><b>${c.q[k]}</b><div>${c.o[k].map((o, j) => `<span style="display:inline-block;margin-right:14px">${letters[j]}) ${o}</span>`).join("")}</div></li>`).join("")}</ol>${showKey ? `<p class="note"><b>${t.key}:</b> ${keyStr}</p>` : ""}<div class="row no-print" style="margin-top:14px;margin-bottom:0"><button class="btn" type="button" onclick="window.print()">${t.print}</button></div></div>`;
+};
+
+function renderGrading() {
+  const t = T[L], k = u(), max = Math.max(1, +$("#gmax").value || 20), got = Math.min(max, Math.max(0, +$("#ggot").value || 0)), pct = Math.round((got / max) * 100);
+  const idx = pct >= 86 ? 0 : pct >= 71 ? 1 : pct >= 56 ? 2 : 3;
+  $("#grade-out").innerHTML = `<div class="doc-box" style="margin-top:0"><span style="font-size:13.5px;color:var(--mut)">${t.g_mark}</span><b style="display:block;font-size:24px;color:var(--pri);margin:2px 0">${t.g_grades[idx]} (${pct}%)</b></div>`;
+  const tpl = k === 0 ? [
+    `Farzandingiz ${got}/${max} ball (${pct}%) toʻplab, aʼlo natija koʻrsatdi.`,
+    `Farzandingiz yaxshi natija koʻrsatdi (${got}/${max} ball, ${pct}%).`,
+    `Mavzuni qoʻshimcha takrorlash tavsiya etiladi (${got}/${max} ball, ${pct}%).`
+  ] : [
+    `Ваш ребёнок отлично справился и набрал ${got}/${max} баллов (${pct}%).`,
+    `Ваш ребёнок показывает хороший результат (${got}/${max} баллов, ${pct}%).`,
+    `Рекомендуем повторить тему дома (${got}/${max} баллов, ${pct}%).`
+  ];
+  $("#fb-box").textContent = tpl[fbType];
+}
+
+function renderGuides() {
+  const f = ($("#gs").value || "").toLowerCase(), k = u(), t = T[L];
+  const filtered = GUIDES.filter(g => (gCat === 0 || g.cat === gCat) && (!f || (g.t[k] + " " + g.s[k].join(" ") + " " + g.tip[k]).toLowerCase().includes(f)));
+  $("#guides").innerHTML = filtered.length ? filtered.map(g => `<details class="guide"><summary><span>${g.t[k]}</span><span class="guide-cat">${t.gcats[g.cat]}</span></summary><div class="guide-body"><ol>${g.s[k].map(s => `<li>${s}</li>`).join("")}</ol><div class="guide-tip">💡 ${g.tip[k]}</div></div></details>`).join("") : `<p class="sub">${t.none}</p>`;
+}
+
+function calcLoan() {
+  const A = +$("#ca").value, y = +$("#cr").value, n = Math.max(1, Math.round(+$("#cm").value || 1)), r = y / 1200, t = T[L];
+  if (!(A > 0)) { $("#cres").innerHTML = ""; return; }
+  const m = r ? (A * r) / (1 - Math.pow(1 + r, -n)) : A / n, tot = m * n, over = tot - A;
+  $("#cres").innerHTML = `<span>${t.pm}</span><b>${nf(m)} ${t.sum}</b><span>${t.tot}: ${nf(tot)} ${t.sum} · ${t.ov}: ${nf(over)} ${t.sum}</span><div class="split-bar"><i style="width:${Math.max(10, Math.min(100, Math.round((A / tot) * 100)))}%"></i></div>`;
+}
+function calcCurrency() {
+  const uzs = Math.max(0, +$("#cuzs").value || 0), rate = Math.max(1, +$("#crate").value || 12850), t = T[L];
+  $("#cur-out").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><span><b>${nf(uzs)}</b> ${t.sum}</span><span style="font-size:20px;font-weight:800;color:var(--pri)">≈ $${(uzs / rate).toFixed(2)} USD</span></div>`;
+  $("#bud-out").innerHTML = `<div class="b-card"><small>${t.b_need}</small><b>${nf(uzs * 0.5)} ${t.sum}</b></div><div class="b-card"><small>${t.b_want}</small><b>${nf(uzs * 0.3)} ${t.sum}</b></div><div class="b-card"><small>${t.b_save}</small><b>${nf(uzs * 0.2)} ${t.sum}</b></div>`;
+}
+
+document.querySelectorAll(".tab, .dock-btn").forEach(b => b.onclick = () => {
+  switchTab(b.dataset.p);
+  if (b.classList.contains("dock-btn")) {
+    const panel = $("#" + b.dataset.p);
+    if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+$("#cta-st").onclick = () => { switchTab("st"); $("#st").scrollIntoView({ behavior: "smooth" }); };
+$("#cta-hl").onclick = () => { switchTab("hl"); $("#hl").scrollIntoView({ behavior: "smooth" }); };
+$("#cta-te").onclick = () => { switchTab("te"); $("#te").scrollIntoView({ behavior: "smooth" }); };
+$("#cta-pe").onclick = () => { switchTab("pe"); $("#pe").scrollIntoView({ behavior: "smooth" }); };
+
+$("#hl-form").onsubmit = e => { e.preventDefault(); analyzeHalalProduct(); };
+$("#ec-srch").oninput = renderEcodes;
+$("#m1").onclick = () => { mode = 1; translateUI(); };
+$("#m2").onclick = () => { mode = 2; fl = false; translateUI(); };
+$("#m3").onclick = () => { mode = 3; translateUI(); };
+$("#lu").onclick = () => { L = "uz"; $("#plan").innerHTML = ""; $("#tout").innerHTML = ""; translateUI(); };
+$("#lr").onclick = () => { L = "ru"; $("#plan").innerHTML = ""; $("#tout").innerHTML = ""; translateUI(); };
+$("#gs").oninput = renderGuides;
+["#ca", "#cr", "#cm"].forEach(id => $(id).oninput = calcLoan);
+["#cuzs", "#crate"].forEach(id => $(id).oninput = calcCurrency);
+["#gmax", "#ggot"].forEach(id => $(id).oninput = renderGrading);
+$("#cp-fb").onclick = () => copyText($("#fb-box").textContent);
+$("#th").onclick = () => {
+  const r = document.documentElement;
+  r.dataset.theme = (r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) ? "light" : "dark";
+};
+
+// Camera + Photo File Barcode Scanner
+let camStream = null, camReader = null, camLoop = 0;
+function loadZX() {
+  return new Promise((ok, no) => {
+    if (window.ZXing) return ok();
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js";
+    s.onload = ok; s.onerror = no;
+    document.head.appendChild(s);
+  });
+}
+function stopCam() {
+  cancelAnimationFrame(camLoop);
+  if (camReader) { try { camReader.reset(); } catch (e) {} camReader = null; }
+  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+  $("#cam").hidden = true;
+}
+function applyScannedCode(raw) {
+  const code = String(raw || "").trim();
+  if (!code) return;
+  const t = T[L];
+  $("#hl-code").value = code;
+  $("#hl-ing").value = "";
+  showToast(t.cam_found + " " + code);
+  analyzeHalalProduct();
+}
+async function startCam() {
+  const v = $("#cam-v"), m = $("#cam-msg"), t = T[L];
+  $("#cam").hidden = false; m.textContent = t.cam_hint;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { m.textContent = t.cam_err; return; }
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+    v.srcObject = camStream; await v.play();
+  } catch (e) { m.textContent = t.cam_err; return; }
+  const onCode = raw => { stopCam(); applyScannedCode(raw); };
+  if ("BarcodeDetector" in window) {
+    try {
+      const det = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39"] });
+      const tick = async () => {
+        if (!camStream) return;
+        try { const r = await det.detect(v); if (r && r[0]) return onCode(r[0].rawValue); } catch (e) {}
+        camLoop = requestAnimationFrame(tick);
+      };
+      return tick();
+    } catch (e) {}
+  }
+  try {
+    await loadZX();
+    camReader = new ZXing.BrowserMultiFormatReader();
+    camReader.decodeFromVideoElement(v, res => { if (res && res.text) onCode(res.text); });
+  } catch (e) { m.textContent = t.cam_err; }
+}
+async function scanPhotoFile(file) {
+  const t = T[L];
+  if (!file) return;
+  const imgUrl = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = async () => {
+    let found = "";
+    if ("BarcodeDetector" in window) {
+      try {
+        const det = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39"] });
+        const r = await det.detect(img);
+        if (r && r[0] && r[0].rawValue) found = r[0].rawValue;
+      } catch (e) {}
+    }
+    if (!found) {
+      try {
+        await loadZX();
+        const reader = new ZXing.BrowserMultiFormatReader();
+        const res = await reader.decodeFromImageElement(img);
+        if (res && res.text) found = res.text;
+      } catch (e) {}
+    }
+    URL.revokeObjectURL(imgUrl);
+    if (found) applyScannedCode(found);
+    else showToast(t.hl_photo_none);
+  };
+  img.onerror = () => { URL.revokeObjectURL(imgUrl); showToast(t.hl_photo_none); };
+  img.src = imgUrl;
+}
+$("#hl-cam").onclick = startCam;
+$("#cam-x").onclick = stopCam;
+$("#cam").onclick = e => { if (e.target.id === "cam") stopCam; };
+$("#hl-photo-btn").onclick = () => $("#hl-photo-input").click();
+$("#hl-photo-input").onchange = e => { if (e.target.files && e.target.files[0]) scanPhotoFile(e.target.files[0]); e.target.value = ""; };
+$("#hl-clear").onclick = () => { $("#hl-code").value = ""; $("#hl-ing").value = ""; $("#hl-result").innerHTML = ""; };
+
+$("#gm-in").innerHTML = `<div class="doc-box"><b>${X("Shaxmat va Shashka boʻlimi", "Раздел Шахматы и Шашки")}</b><p class="note">${X("Oʻyin doskasi tayyor.", "Игровая доска готова.")}</p></div>`;
+translateUI();
+</script>
+</body>
+</html>
